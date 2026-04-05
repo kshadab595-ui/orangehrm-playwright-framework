@@ -21,9 +21,7 @@ export class LeavePage {
     this.confirmButton = page.getByRole('button', { name: 'Confirm' });
 
     //My Leave
-    this.pendingRows = page.locator('.oxd-table-row', {
-      hasText: /Pending Approval/i
-    });
+      this.pendingRows = page.getByRole('button', { name: 'Cancel' });
 
     //Apply Leave
     this.applyForm = page.locator(".oxd-input-field-required").nth(0);
@@ -87,8 +85,10 @@ export class LeavePage {
     if (count > 0) {
       for (let i = 0; i < count; i++) {
         const row = this.pendingRows.nth(i);
+        // Wait for any ongoing network activity before clicking
+        await this.page.waitForLoadState('networkidle');
         // Click Cancel button inside row
-        await row.getByRole('button', { name: 'Cancel' }).click();
+        await row.click();
         // Verify cancellation success message
         await expect(this.page.locator('.oxd-toast').getByText(/Successfully Updated/i)).toBeVisible();
         await expect(this.page.locator('.oxd-table')).toBeVisible();

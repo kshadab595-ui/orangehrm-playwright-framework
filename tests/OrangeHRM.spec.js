@@ -34,7 +34,7 @@ test('OrangeHRM Navigation', async ({ pm }) => {
 });
 
 
-test('OrangeHRM Add Employee', async ({ page, pm }) => {
+test('OrangeHRM Add Employee', async ({ pm }) => {
 
   await pm.pimPage.openPIM();
 
@@ -42,7 +42,7 @@ test('OrangeHRM Add Employee', async ({ page, pm }) => {
 
   const employee = generateUniqueEmployeeData();
 
-  await createEmployee(page, requestFactory, employee.firstName, employee.lastName, employee.employeeId);
+  await createEmployee(pm.page, requestFactory, employee.firstName, employee.lastName, employee.employeeId);
 
   await pm.pimPage.searchEmployee(employee.fullName);
 
@@ -56,13 +56,13 @@ test('OrangeHRM Add Employee', async ({ page, pm }) => {
 });
 
 
-test('OrangeHRM User Management', async ({ pm, page }) => {
-
-  const employee = generateUniqueEmployeeData();
-
-  await createEmployee(page, requestFactory, employee.firstName, employee.lastName, employee.employeeId);
+test('OrangeHRM User Management', async ({ pm }) => {
 
   await pm.adminPage.goToAdmin();
+
+  const employeeAdmin = generateUniqueEmployeeData();
+
+  await createEmployee(pm.page, requestFactory, employeeAdmin.firstName, employeeAdmin.lastName, employeeAdmin.employeeId);
 
   await pm.adminPage.clickAddUser();
 
@@ -70,25 +70,25 @@ test('OrangeHRM User Management', async ({ pm, page }) => {
 
   await pm.addUserPage.selectUserRole();
 
-  await pm.addUserPage.selectEmployee(employee.fullName);
+  await pm.addUserPage.selectEmployee(employeeAdmin.fullName);
 
   await pm.addUserPage.selectStatus();
 
-  await pm.addUserPage.enterUsername(employee.fullName);
+  await pm.addUserPage.enterUsername(employeeAdmin.fullName);
 
-  await pm.addUserPage.enterPassword(employee.password);
+  await pm.addUserPage.enterPassword(employeeAdmin.password);
 
   await pm.addUserPage.saveUser();
 
-  await pm.adminPage.searchUser(employee.fullName);
+  await pm.adminPage.searchUser(employeeAdmin.fullName);
 
-  await pm.adminPage.verifyUserExists(employee.fullName);
+  await pm.adminPage.verifyUserExists(employeeAdmin.fullName);
 
   await pm.adminPage.deleteUser();
 
-  await pm.adminPage.searchUser(employee.fullName);
+  await pm.adminPage.searchUser(employeeAdmin.fullName);
 
-  await pm.adminPage.verifyUserDeleted(employee.fullName);
+  await pm.adminPage.verifyUserDeleted(employeeAdmin.fullName);
 });
 
 
@@ -108,17 +108,17 @@ test('Orange HRM Leave Application', async ({ pm }) => {
 });
 
 
-test('Orange HRM Create and save timesheet', async ({ pm, page }) => {
-
-  const data = getTimesheetData();
-
-  const employee = generateUniqueEmployeeData();
-
-  await createEmployee(page, requestFactory, employee.firstName, employee.lastName, employee.employeeId);
+test('Orange HRM Create and save timesheet', async ({ pm }) => {
 
   await pm.timePage.goToTime();
 
-  await pm.timePage.selectEmployee(employee.fullName);
+  const data = getTimesheetData();
+
+  const employeeForTimesheet = generateUniqueEmployeeData();
+
+  await createEmployee(pm.page, requestFactory, employeeForTimesheet.firstName, employeeForTimesheet.lastName, employeeForTimesheet.employeeId);
+
+  await pm.timePage.selectEmployee(employeeForTimesheet.fullName);
 
   await pm.timePage.createTimesheetIfAvailable();
 

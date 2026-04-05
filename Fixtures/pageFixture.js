@@ -1,5 +1,5 @@
 import { test as base } from '@playwright/test';
-import { PageManager } from '../pages/PageManager';
+import { PageManager } from '../Pages/PageManager';
 
 export const test = base.extend({
   pm: async ({ page }, use) => {
